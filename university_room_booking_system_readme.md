@@ -14,7 +14,7 @@ Using their provided room and booking data, the system allows any users to:
 - Sort Rooms: Users are able to sort rooms ascending or descending by the room code, building, or capacity.
 
 ## How to Run the CLI app (from terminal) and requirements
-1. **Ensure .NET 8.0+ SDK is installed**
+1. **Ensure .NET 10.0+ SDK is installed**
    Visit `https://dotnet.microsoft.com/download`
 
 2. Clone the repo
