@@ -1,5 +1,3 @@
-using unibookingsys.Models;
-
 namespace unibookingsys.Interfaces
 {
     public interface ILogService
