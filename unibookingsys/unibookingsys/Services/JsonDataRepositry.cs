@@ -21,7 +21,7 @@ namespace unibookingsys.Services
 
         public List<Room> LoadRooms()
         {
-            string roomFilePathFix = _roomsFilePath; // possibly stupid hack to fix var issue (not declared when its declared???)
+            string roomFilePathFix = _roomsFilePath; // possibly stupid and pointless hack to fix var issue (not declared when its declared???)
             if (!File.Exists(_roomsFilePath))
             {
                 _logService.LogError($"Rooms file not found: {_roomsFilePath}.");
@@ -31,7 +31,7 @@ namespace unibookingsys.Services
 
             try
             {
-                string json = File.ReadAllText(roomFilePathFix); // ?????? fix
+                string json = File.ReadAllText(roomFilePathFix); // <<< the var culprit in question
                 List<Room>? _roomsFilePath = JsonSerializer.Deserialize<List<Room>>(json, _jsonOptions);
                 List<Room> validRooms = _roomsFilePath ?? new List<Room>();
 
@@ -49,6 +49,25 @@ namespace unibookingsys.Services
                 _logService.LogError($"Failed to load rooms from '{_roomsFilePath}': {ex.Message}");
                 Console.WriteLine("Error: Failed to load rooms data. Please check the file.");
                 return new List<Room>();
+            }
+        }
+
+        public void SaveBookings(List<Booking> bookings)
+        {
+            try
+            {
+                string? directory = Path.GetDirectoryName(_bookingsFilePath);
+                if (!string.IsNullOrEmpty(directory))
+                    Directory.CreateDirectory(directory);
+
+                string json = JsonSerializer.Serialize(bookings, _jsonOptions);
+                File.WriteAllText(_bookingsFilePath, json);
+                _logService.LogInfo($"Saved {bookings.Count} booking(s) to '{_bookingsFilePath}'.");
+            }
+            catch (IOException ex)
+            {
+                _logService.LogError($"Failed to save bookings to '{_bookingsFilePath}': {ex.Message}");
+                throw new IOException("Could not save bookings to file.", ex);
             }
         }
     }
