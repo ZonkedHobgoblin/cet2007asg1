@@ -52,6 +52,28 @@ namespace unibookingsys.Services
             }
         }
 
+        public List<Booking> LoadBookings()
+        {
+            if (!File.Exists(_bookingsFilePath))
+            {
+                _logService.LogWarning($"Bookings file not found: {_bookingsFilePath}.");
+                return new List<Booking>();
+            }
+
+            try
+            {
+                string json = File.ReadAllText(_bookingsFilePath);
+                List<Booking>? bookings = JsonSerializer.Deserialize<List<Booking>>(json, _jsonOptions);
+                List<Booking> validBookings = bookings ?? new List<Booking>();
+
+                _logService.LogInfo($"Loaded {validBookings.Count} booking(s) from '{_bookingsFilePath}'.");
+                return validBookings;
+            }
+
+            catch (Json)
+
+        }
+
         public void SaveBookings(List<Booking> bookings)
         {
             try
