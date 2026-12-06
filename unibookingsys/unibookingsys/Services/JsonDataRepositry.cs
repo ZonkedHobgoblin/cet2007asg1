@@ -16,7 +16,39 @@ namespace unibookingsys.Services
             _roomsFilePath = roomsFilePath;
             _bookingsFilePath = bookingsFilePath;
             _logService = logService;
-            _jsonOptions = new JsonSerializerOptions { WriteIndented = true };
+            _jsonOptions = new JsonSerializerOptions { WriteIndented = true, PropertyNameCaseInsensitive = true };
+        }
+
+        public List<Room> LoadRooms()
+        {
+            if (!File.Exists(_roomsFilePath))
+            {
+                _logService.LogError($"Rooms file not found: {_roomsFilePath}.");
+                Console.WriteLine($"Warning: Rooms file not found at '{_roomsFilePath}");
+                return new List<Room>();
+            }
+
+            try
+            {
+                string json = File.ReadAllText(_roomsFilePath); // ?????? fix
+                List<Room>? _roomsFilePath = JsonSerializer.Deserialize<List<Room>>(json, _jsonOptions);
+                List<Room> validRooms = _roomsFilePath ?? new List<Room>();
+
+                _logService.LogInfo($"Loaded {validRooms.Count} room(s) from '{_roomsFilePath}'.");
+                return validRooms;
+            }
+            catch (JsonException ex)
+            {
+                _logService.LogError($"JSON parsing error in '{_roomsFilePath}': {ex.Message}");
+                Console.WriteLine("Error: Failed to parse rooms data. Please check the JSON file.");
+                return new List<Room>();
+            }
+            catch (Exception ex) when (ex is IOException or ArgumentException)
+            {
+                _logService.LogError($"Failed to load rooms from '{_roomsFilePath}': {ex.Message}");
+                Console.WriteLine("Error: Failed to load rooms data. Please check the file.");
+                return new List<Room>();
+            }
         }
     }
 }
