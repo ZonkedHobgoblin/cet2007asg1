@@ -70,8 +70,12 @@ namespace unibookingsys.Services
                 return validBookings;
             }
 
-            catch (Json)
-
+            catch (JsonException ex)
+            {
+                _logService.LogError($"JSON parsing error in '{_bookingsFilePath}': {ex.Message}");
+                Console.WriteLine("Error: Unable to read bookings data. Please check the JSON file.");
+                return new List<Booking>();
+            }
         }
 
         public void SaveBookings(List<Booking> bookings)
