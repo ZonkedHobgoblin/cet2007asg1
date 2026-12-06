@@ -21,6 +21,7 @@ namespace unibookingsys.Services
 
         public List<Room> LoadRooms()
         {
+            string roomFilePathFix = _roomsFilePath; // possibly stupid hack to fix var issue (not declared when its declared???)
             if (!File.Exists(_roomsFilePath))
             {
                 _logService.LogError($"Rooms file not found: {_roomsFilePath}.");
@@ -30,7 +31,7 @@ namespace unibookingsys.Services
 
             try
             {
-                string json = File.ReadAllText(_roomsFilePath); // ?????? fix
+                string json = File.ReadAllText(roomFilePathFix); // ?????? fix
                 List<Room>? _roomsFilePath = JsonSerializer.Deserialize<List<Room>>(json, _jsonOptions);
                 List<Room> validRooms = _roomsFilePath ?? new List<Room>();
 
