@@ -2,7 +2,7 @@ using unibookingsys.Models;
 
 namespace unibookingsys.Interfaces
 {
-    public interface IDataRepository<T>
+    public interface IDataRepository
     {
         List<Room> LoadRooms();
         List<Booking> LoadBookings();
