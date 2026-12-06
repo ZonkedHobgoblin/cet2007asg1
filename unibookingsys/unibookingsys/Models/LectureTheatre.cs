@@ -8,6 +8,7 @@ namespace unibookingsys.Models
         public bool HasTieredSeating { get; private set; }
         public bool HasMicrophone { get; private set; }
 
+        [JsonConstructor]
         public LectureTheatre(
             string roomCode,
             string building,
