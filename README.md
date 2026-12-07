@@ -19,7 +19,7 @@ Using their provided room and booking data, the system allows any users to:
 
 2. Clone the repo
    ```bash
-   git clone <temp_needto_add_repo>
+   git clone https://github.com/ZonkedHobgoblin/cet2007asg1
    cd UniversityRoomBookingSystem
    ```
 
