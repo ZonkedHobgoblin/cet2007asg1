@@ -1,7 +1,7 @@
 ﻿using unibookingsys.Interfaces;
 using unibookingsys.Models;
 
-namespace UniversityRoomBooking.Tests
+namespace unibookingsys.Tests
 {
     public class FakeLogService : ILogService
     {
