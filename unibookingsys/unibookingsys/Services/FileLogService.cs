@@ -23,7 +23,7 @@ namespace unibookingsys.Services
                 if (!string.IsNullOrEmpty(directory))
                     Directory.CreateDirectory(directory);
 
-                string line = $"[{DateTime.Now:dd-mm-yyyy HH:mm:ss}] [{level}] {message}{Environment.NewLine}";
+                string line = $"[{DateTime.Now:dd-MM-yyyy HH:mm:ss}] [{level}] {message}{Environment.NewLine}";
                 File.AppendAllText(_logFilePath, line);
             }
             catch (IOException ex)

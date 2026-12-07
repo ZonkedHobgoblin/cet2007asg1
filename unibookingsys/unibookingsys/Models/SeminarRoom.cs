@@ -14,7 +14,7 @@ namespace unibookingsys.Models
             int capacity,
             bool hasProjector,
             bool hasWhiteboard)
-            : base(roomCode, building, capacity, hasWhiteboard)
+            : base(roomCode, building, capacity, hasProjector)
         {
             HasWhiteboard = hasWhiteboard;
         }

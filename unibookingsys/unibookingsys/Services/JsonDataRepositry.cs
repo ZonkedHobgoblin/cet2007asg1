@@ -76,6 +76,7 @@ namespace unibookingsys.Services
                 Console.WriteLine("Error: Unable to read bookings data. Please check the JSON file.");
                 return new List<Booking>();
             }
+            
         }
 
         public void SaveBookings(List<Booking> bookings)
