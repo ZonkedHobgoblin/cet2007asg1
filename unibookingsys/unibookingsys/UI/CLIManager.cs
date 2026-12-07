@@ -104,7 +104,7 @@ namespace unibookingsys.UI
 
         private void HandleCreateBooking()
         {
-            ConsoleWriteLine("--- Create a Room Booking ---");
+            Console.WriteLine("--- Create a Room Booking ---");
             string roomCode = PromptNonEmptyString("Room code (e.g. CS101): ");
             string staff = PromptNonEmptyString("Staff name: ");
             string module = PromptNonEmptyString("Module name (e.g CET2000): ");
@@ -129,6 +129,169 @@ namespace unibookingsys.UI
             catch (IOException ex)
             {
                 Console.WriteLine($"\nFile Error: {ex.Message}");
+            }
+        }
+
+        private void HandleSearchRooms()
+        {
+            Console.WriteLine("--- Search Rooms ---");
+            Console.WriteLine("1. By Room Code");
+            Console.WriteLine("2. By Building");
+            Console.WriteLine("3. By Minimum Capacity");
+            Console.Write("Select search type: ");
+
+            string? option = Console.ReadLine()?.Trim();
+            List<Room> rooms = _bookingService.GetAllRooms();
+            List<Room> results = _bookingService.GetAllRooms(); // test fix
+
+            switch (option)
+            {
+                case "1":
+                    string code = PromptNonEmptyString("Enter room code (or partial code): ");
+                    results = _roomQueryService.SearchByCode(rooms, code);
+                    break;
+                case "2":
+                    string building = PromptNonEmptyString("Enter building name: ");
+                    results = _roomQueryService.SearchByBuilding(rooms, building);
+                    break;
+                case "3":
+                    int minCapacity = PromptPositiveInt("Enter minimum capacity: ");
+                    results = _roomQueryService.SearchByMinCapacity(rooms, minCapacity);
+                    break;
+                default:
+                    Console.WriteLine("Invalid search option.");
+                    break;
+            }
+
+            PrintRooms(results, "Search Results");
+        }
+
+        private void HandleSortRooms()
+        {
+            Console.WriteLine("--- Sort Rooms ---");
+            Console.WriteLine("1. By Room Code");
+            Console.WriteLine("2. By Building");
+            Console.WriteLine("3. By Capacity");
+            Console.Write("Select sort option: ");
+
+
+            RoomSortCriteria criteria;
+            switch (Console.ReadLine()?.Trim())
+            {
+                case "1":
+                    criteria = RoomSortCriteria.BY_CODE;
+                    break;
+                case "2":
+                    criteria = RoomSortCriteria.BY_BUILDING;
+                    break;
+                case "3":
+                    criteria = RoomSortCriteria.BY_CAPACITY;
+                    break;
+                default:
+                    Console.WriteLine("Invalid sort option.");
+                    return;
+            }
+
+            Console.Write("Sort Ascending? (y/n): ");
+            bool ascending = !string.Equals(Console.ReadLine()?.Trim(), "n", StringComparison.OrdinalIgnoreCase);
+
+            List<Room> sorted = _roomQueryService.SortRooms(_bookingService.GetAllRooms(), criteria, ascending);
+            PrintRooms(sorted, $"Sorted Rooms ({criteria}, {(ascending ? "Ascending" : "Descending")})");
+        }
+
+        private void HandleViewBookings()
+        {
+            Console.WriteLine("--- View All Bookings ---");
+            List<Booking> bookings = _bookingService.GetAllBookings();
+            if (bookings.Count == 0)
+            {
+                Console.WriteLine("No bookings found.");
+                return;
+            }
+            foreach (var booking in bookings)
+            {
+                Console.WriteLine(booking.ToString());
+            }
+        }
+
+        private void PrintRooms(List<Room> rooms, string heading)
+        {
+            Console.WriteLine($"--- {heading} ({rooms.Count}) ---");
+            if (rooms.Count == 0)
+            {
+                Console.WriteLine("No rooms found.");
+                return;
+            }
+
+            foreach (Room room in rooms)
+            {
+                Console.WriteLine(room.ToString());
+            }
+        }
+
+        private string PromptNonEmptyString(string prompt)
+        {
+            while (true)
+            {
+                Console.Write(prompt);
+                string? input = Console.ReadLine()?.Trim();
+                if (!string.IsNullOrWhiteSpace(input))
+                    return input;
+                
+                Console.WriteLine("Input cannot be empty. Please try again.");
+            }
+        }
+
+        private int PromptPositiveInt(string prompt)
+        {
+            while (true)
+            {
+                Console.Write(prompt);
+                if (int.TryParse(Console.ReadLine()?.Trim(), out int value) && value > 0)
+                    return value;
+                Console.WriteLine("Please enter a valid positive integer.");
+            }
+        }
+
+        private DateOnly PromptDate(string prompt)
+        {
+            while (true)
+            {
+                Console.Write(prompt);
+                if (DateOnly.TryParse(Console.ReadLine()?.Trim(), out DateOnly date))
+                    return date;
+                Console.WriteLine("Please enter a valid date in DD-MM-YYYY format.");
+            }
+        }
+
+        private TimeOnly PromptTime(string prompt)
+        {
+            while (true)
+            {
+                Console.Write(prompt);
+                if (TimeOnly.TryParse(Console.ReadLine()?.Trim(), out TimeOnly time))
+                    return time;
+                Console.WriteLine("Please enter a valid time in HH:MM format.");
+            }
+        }
+
+        private SessionType PromptSessionType()
+        {
+            while (true)
+            {
+                Console.Write("Session Type (1 = Lecture, 2 = Seminar, 3 = Lab): ");
+                switch (Console.ReadLine()?.Trim())
+                {
+                    case "1":
+                        return SessionType.LECTURE;
+                    case "2":
+                        return SessionType.SEMINAR;
+                    case "3":
+                        return SessionType.LAB;
+                    default:
+                        Console.WriteLine("Invalid session type. Please enter 1, 2, or 3.");
+                        break;
+                }
             }
         }
     }
