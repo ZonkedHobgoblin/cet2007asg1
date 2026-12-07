@@ -21,7 +21,6 @@ namespace unibookingsys.UI
         public void Run()
         {
             _logService.LogInfo("Started Uni Booking System");
-            _bookingService.LoadData();
 
             bool running = true;
             while (running)
@@ -85,7 +84,7 @@ namespace unibookingsys.UI
         private void HandleCheckSuitability()
         {
             Console.WriteLine("--- Check Room Suitability ---");
-            int requiredCapacity = PromptPositiveInt("Rrequired capacity: ");
+            int requiredCapacity = PromptPositiveInt("Required capacity: ");
             SessionType sessionType = PromptSessionType();
             DateOnly date = PromptDate("Date (DD-MM-YYYY): ");
             TimeOnly start = PromptTime("Start Time (HH:MM): ");
@@ -142,7 +141,7 @@ namespace unibookingsys.UI
 
             string? option = Console.ReadLine()?.Trim();
             List<Room> rooms = _bookingService.GetAllRooms();
-            List<Room> results = _bookingService.GetAllRooms(); // test fix
+            List<Room> results;
 
             switch (option)
             {
@@ -160,7 +159,7 @@ namespace unibookingsys.UI
                     break;
                 default:
                     Console.WriteLine("Invalid search option.");
-                    break;
+                    return;
             }
 
             PrintRooms(results, "Search Results");

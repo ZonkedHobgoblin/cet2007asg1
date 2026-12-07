@@ -76,7 +76,12 @@ namespace unibookingsys.Services
                 Console.WriteLine("Error: Unable to read bookings data. Please check the JSON file.");
                 return new List<Booking>();
             }
-            
+            catch (Exception ex) when (ex is IOException or ArgumentException)
+            {
+                _logService.LogError($"Failed to load bookings from '{_bookingsFilePath}': {ex.Message}");
+                Console.WriteLine("Error: Unable to read bookings data. Please check the file.");
+                return new List<Booking>();
+            }
         }
 
         public void SaveBookings(List<Booking> bookings)

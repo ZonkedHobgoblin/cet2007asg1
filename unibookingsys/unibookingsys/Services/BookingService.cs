@@ -64,6 +64,8 @@ namespace unibookingsys.Services
             string roomCode,
             string staff,
             string module,
+            int requiredCapacity,
+            SessionType sessionType,
             DateOnly date,
             TimeOnly start,
             TimeOnly end)
@@ -73,6 +75,12 @@ namespace unibookingsys.Services
             {
                 _logService.LogWarning($"Booking rejected: Room '{roomCode}' does not exist.");
                 throw new ArgumentException($"Room '{roomCode}' does not exist.", nameof(roomCode));
+            }
+
+            if (!targetRoom.IsSuitableFor(requiredCapacity, sessionType))
+            {
+                _logService.LogWarning($"Booking rejected: Room '{targetRoom.RoomCode}' is not suitable for {requiredCapacity} students ({sessionType}).");
+                throw new InvalidOperationException("Selected room does not meet the capacity or session type requirements.");
             }
 
             if (end <= start)
