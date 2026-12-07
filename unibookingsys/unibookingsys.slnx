@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="unibookingsys.Tests/unibookingsys.Tests.csproj" Id="153eeab0-6559-4fab-9af8-741529de24dd" />
   <Project Path="unibookingsys/unibookingsys.csproj" />
 </Solution>
