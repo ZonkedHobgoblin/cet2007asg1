@@ -107,13 +107,16 @@ namespace unibookingsys.UI
             string roomCode = PromptNonEmptyString("Room code (e.g. CS101): ");
             string staff = PromptNonEmptyString("Staff name: ");
             string module = PromptNonEmptyString("Module name (e.g CET2000): ");
+            int requiredCapacity = PromptPositiveInt("Number of students: ");
+            SessionType sessionType = PromptSessionType();
             DateOnly date = PromptDate("Date (DD-MM-YYYY): ");
             TimeOnly start = PromptTime("Start Time (HH:MM): ");
             TimeOnly end = PromptTime("End Time (HH:MM): ");
 
+
             try
             {
-                Booking newBooking = _bookingService.CreateBooking(roomCode, staff, module, date, start, end);
+                Booking newBooking = _bookingService.CreateBooking(roomCode, staff, module, requiredCapacity, sessionType, date, start, end);
                 Console.WriteLine("Booking confirmed: ");
                 Console.WriteLine(newBooking.ToString());
             }
