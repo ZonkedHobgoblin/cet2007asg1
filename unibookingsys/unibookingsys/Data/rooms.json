@@ -1,0 +1,43 @@
+[
+  {
+    "$type": "LectureTheatre",
+    "RoomCode": "LT101",
+    "Building": "David Goldman",
+    "Capacity": 120,
+    "HasProjector": true,
+    "HasTieredSeating": true,
+    "HasMicrophone": true
+  },
+  {
+    "$type": "SeminarRoom",
+    "RoomCode": "DG204",
+    "Building": "David Goldman",
+    "Capacity": 28,
+    "HasProjector": true,
+    "HasWhiteboard": true
+  },
+  {
+    "$type": "ComputerLab",
+    "RoomCode": "CS305",
+    "Building": "Sir Tom Cowie",
+    "Capacity": 35,
+    "HasProjector": true,
+    "WorkstationCount": 35
+  },
+  {
+    "$type": "SeminarRoom",
+    "RoomCode": "PH112",
+    "Building": "Prospect Building",
+    "Capacity": 18,
+    "HasProjector": false,
+    "HasWhiteboard": true
+  },
+  {
+    "$type": "ComputerLab",
+    "RoomCode": "CS310",
+    "Building": "Sir Tom Cowie",
+    "Capacity": 24,
+    "HasProjector": true,
+    "WorkstationCount": 24
+  }
+]

@@ -30,5 +30,6 @@ namespace unibookingsys.Services
             {
                 Console.WriteLine($"[Log Warning] Unable to write to the log file: {ex.Message}");
             }
+        }
     }
 }
