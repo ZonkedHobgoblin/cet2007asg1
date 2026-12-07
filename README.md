@@ -9,7 +9,7 @@ Using their provided room and booking data, the system allows any users to:
 - View Bookings: Users are able to display all existing and new room bookings.
 - View Room Suitability: Users can find rooms which match required capacity, session type (Like `Lecture`, `Seminar`, or `Lab`), and available time slot.
 - Create Bookings: Users can book an available room, but with automatic validation and time overlap checking.
-- Persistence: Automatically loads and saves records to a CSV file.
+- Persistence: Automatically loads and saves records to a json file.
 - Search Rooms: Users can filter rooms by the room code, building name, or minimum capacity.
 - Sort Rooms: Users are able to sort rooms ascending or descending by the room code, building, or capacity.
 
@@ -40,7 +40,7 @@ Using their provided room and booking data, the system allows any users to:
    dotnet test
    ```
 
-> Make sure the sample CSV files are in the configured data dir before running the application
+> Make sure the sample json files are in the configured data dir before running the application
 
 
 
@@ -56,7 +56,7 @@ Using their provided room and booking data, the system allows any users to:
 - **`RoomQueryService`**: Seperates searching and the sorting algorithms using the `RoomSortCriteria` enumerator, while keeping `BookingService` focused on booking management.
 
 ### 3. Repositry pattern and Dependency Injection
-- Data persistence is abstract behind the **`IDataRepository`** interface, and is implemented by the **`CsvDataRepository`**.
+- Data persistence is abstract behind the **`IDataRepository`** interface, and is implemented by the **`JsonDataRepository`**.
 - `BookingService` receives `IDataRepository` by constructor injection. This helps split the file management from any major logic, making it pretty straightforward to swap around storage formats or even use some test repositories for the unit testing.
 
 ### 4. Exception Handling/Validation
