@@ -117,7 +117,7 @@ namespace unibookingsys.UI
             try
             {
                 Booking newBooking = _bookingService.CreateBooking(roomCode, staff, module, requiredCapacity, sessionType, date, start, end);
-                Console.WriteLine("Booking confirmed: ");
+                Console.WriteLine("\nBooking confirmed: ");
                 Console.WriteLine(newBooking.ToString());
             }
             catch (ArgumentException ex)
